@@ -37,11 +37,11 @@ Legend: [x] done · [~] partial · [ ] not started
 ## Phase 7 — Docker/CI/README
 - [x] Dockerfiles, Compose, CI workflow, ESLint, deployment doc, README
 - [x] `docker compose up --build` run locally (macOS arm64): stack works
-- [ ] run the CI workflows on GitHub for the first time and fix what breaks
+- [x] CI workflows run on GitHub: all 8 CI jobs and the Pages workflow passed on the first run (2026-12-14)
 
 ## Browser-only build
 - [x] engine → WebAssembly, TS port of the services, Web Worker benchmarks, parity tests, browser E2E, Pages workflow
-- [ ] first deployment to GitHub Pages (needs the repository on GitHub)
+- [x] deployed to GitHub Pages: https://harshp240.github.io/memora-ai/
 - [ ] browser build in Firefox/Safari (only Chromium verified) · axe audit of the browser build
 - [ ] keep `src/local` in sync when backend rules/summary change (parity tests cover workloads, runner and learning scripts; rule thresholds are duplicated by hand)
 - [ ] authentication + per-user isolation + quotas + TLS/CSP before any public hosting (docs/deployment.md)

@@ -11,10 +11,10 @@
 
 ## What was and was not verified
 Verified by running: the backend suite on SQLite and on PostgreSQL 16 (including both Alembic migrations), a clean engine build and clean `pip install` from `requirements.txt`, the backend booting against PostgreSQL, and `docker compose config`.
-**Verified later (2026-12-13, macOS arm64, Docker 29.1):** `docker compose up --build` built both images and started all three containers; `/api/v1/health` returned ok with the database reachable; a simulation was created, allocated into, freed and validated through the nginx proxy; the UI loaded and a Playwright run allocated through it. The GitHub Actions `docker` job has still not run.
+**Verified later (2026-12-13, macOS arm64, Docker 29.1):** `docker compose up --build` built both images and started all three containers; `/api/v1/health` returned ok with the database reachable; a simulation was created, allocated into, freed and validated through the nginx proxy; the UI loaded and a Playwright run allocated through it. The GitHub Actions `docker` job has since passed on GitHub as well (2026-12-14).
 
 ## Public demo: the static browser build (safe to host)
-`npm run build:browser` produces a static site (`frontend/dist-browser`) in which the C engine runs as WebAssembly and all data stays in the visitor's browser. It has no server, database, accounts or API key, so none of the hardening below applies to it: each visitor only ever touches their own copy. It is published by `.github/workflows/pages.yml` to GitHub Pages (free; one-time setup: repository Settings → Pages → Source: GitHub Actions). It uses hash URLs (`/#/playground`), so it also works from any other static host or sub-path. Details and limits: `docs/browser-build.md`.
+`npm run build:browser` produces a static site (`frontend/dist-browser`) in which the C engine runs as WebAssembly and all data stays in the visitor's browser. It has no server, database, accounts or API key, so none of the hardening below applies to it: each visitor only ever touches their own copy. It is live at https://harshp240.github.io/memora-ai/, published by `.github/workflows/pages.yml` to GitHub Pages (free; one-time setup: repository Settings → Pages → Source: GitHub Actions). It uses hash URLs (`/#/playground`), so it also works from any other static host or sub-path. Details and limits: `docs/browser-build.md`.
 
 ## Before any public hosting of the full stack (not done)
 This is a single-user tool. Do **not** expose it as is.

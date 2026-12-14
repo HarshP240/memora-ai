@@ -6,6 +6,8 @@ Memora AI is a memory-management learning and analysis platform built around a *
 ![Memory Playground: proportional heap bar, live statistics](docs/images/playground.png)
 
 ## Try it in your browser (no install)
+**Live demo: <https://harshp240.github.io/memora-ai/>**
+
 The whole app also ships as a **static website**: the same C allocator source compiled to **WebAssembly** runs inside the page, and your simulations and benchmark runs are kept in your browser's storage. Nothing is sent to a server. Differences from the full version: no AI provider (only the offline deterministic narrative, because an API key can never be put in a public page), smaller limits (16 MiB heaps, 10,000 logged operations per simulation), and per-call latency is not measurable because browsers coarsen their clock (the UI says so instead of showing zeros). Every deterministic number (placement, fragmentation, failures, blocks searched) is identical to the native build: tests pin it against the Python backend. How it works: `docs/browser-build.md`.
 
 ## Features
@@ -73,7 +75,7 @@ How to read this honestly: (1) strategies that fail more allocations execute few
 
 ## Honest limits
 - Single-user, no authentication. The Anthropic and Ollama providers have only been tested with fake transports, never against a real service. Timing numbers depend on the machine. See `PROJECT_STATUS.md` and `TODO.md`.
-- `docker compose up --build` was run on macOS (Apple Silicon, Docker 29): all three containers start and the UI and API work. The CI workflows have not run on GitHub yet.
+- `docker compose up --build` was run on macOS (Apple Silicon, Docker 29): all three containers start and the UI and API work. CI (including the Docker build and smoke test) passes on GitHub.
 
 ## License
 MIT (see `LICENSE`).
