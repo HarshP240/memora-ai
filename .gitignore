@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+# build output
+build/
+build-*/
+*.so
+*.dylib
+*.dll
+*.o
+*.a
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+# node
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# os / editor
+.DS_Store
+.idea/
+.vscode/

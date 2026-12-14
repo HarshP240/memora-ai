@@ -1,0 +1,23 @@
+# Deployment notes
+
+## Local Docker stack
+`docker compose up --build` starts PostgreSQL 16, the backend (engine compiled in a build stage, non-root user) and an nginx container serving the built frontend and proxying `/api/` to the backend.
+
+- The **only published port** is `127.0.0.1:8080` (loopback). The backend and database are reachable only inside the Compose network.
+- The browser talks to one origin, so no CORS configuration and no secrets in the page.
+- The database password defaults to `memora` for local use. Set `POSTGRES_PASSWORD` in a git-ignored `.env` if you change the exposure.
+- Data lives in the `pgdata` volume. `docker compose down -v` deletes it.
+- AI is `offline` unless you set `MEMORA_AI_PROVIDER` in `.env`. A paid provider additionally needs `MEMORA_ANTHROPIC_API_KEY`; it is read at run time, never baked into an image, never returned by any endpoint and never logged. Each AI call is rate limited (`MEMORA_AI_MAX_CALLS_PER_MINUTE`).
+
+## What was and was not verified
+Verified by running: the backend suite on SQLite and on PostgreSQL 16 (including both Alembic migrations), a clean engine build and clean `pip install` from `requirements.txt`, the backend booting against PostgreSQL, and `docker compose config`.
+**Not verified:** `docker build` of the two images and `docker compose up` (the development container had no Docker daemon). The GitHub Actions `docker` job builds both images and smoke-tests the stack; treat the Docker files as untested until that job has passed.
+
+## Before any public hosting (not done)
+This is a single-user tool. Do **not** expose it as is.
+1. **Authentication and authorisation** — every route is open. Add real auth (e.g. OAuth/OIDC or session cookies) and scope every simulation and benchmark to its owner; today any caller can read, replay or delete any simulation.
+2. **Per-user quotas** — limits are global (heap size, operations, workers, benchmark size). Add per-user and per-IP rate limits; the engine workers are CPU and memory consumers.
+3. **TLS and headers** — terminate TLS at a reverse proxy, add HSTS and a Content-Security-Policy; nginx here only sets basic headers.
+4. **Secrets** — use a secret manager for the database password and any provider key; rotate on exposure.
+5. **AI cost control** — a public instance with a paid provider needs authenticated, budgeted access. The offline mode has no cost.
+6. **Operations** — backups for PostgreSQL, log shipping (logs are JSON), resource limits on the containers, and a decision on `MEMORA_WORKER_MEMORY_MB` / `MEMORA_WORKER_TIMEOUT_S` for your hardware.

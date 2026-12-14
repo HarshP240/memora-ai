@@ -1,0 +1,603 @@
+{
+ "format": "dsl-v1",
+ "dsl": {
+  "m NAME SIZE": "malloc",
+  "mn PREFIX COUNT SIZE": "COUNT mallocs named PREFIX1..PREFIXn (failures are tolerated)",
+  "f NAME": "free",
+  "fid ID": "free a raw allocation id",
+  "fodd/feven PREFIX COUNT": "free PREFIX{i} for odd/even i in 1..COUNT",
+  "r NAME SIZE": "realloc",
+  "rn PREFIX COUNT SIZE": "realloc PREFIX1..PREFIXn"
+ },
+ "scenarios": [
+  {
+   "id": "empty_heap",
+   "description": "Nothing has happened yet.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [],
+   "expect": {
+    "must_have": [
+     "NO_ACTIVITY"
+    ],
+    "must_not_have": [
+     "HEALTHY",
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "CAPACITY_FAILURES"
+    ]
+   }
+  },
+  {
+   "id": "healthy_basic",
+   "description": "Three modest allocations in a large heap.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 100",
+    "m b 200",
+    "m c 300"
+   ],
+   "expect": {
+    "must_have": [
+     "HEALTHY"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "HIGH_INTERNAL_FRAGMENTATION",
+     "HIGH_METADATA_OVERHEAD",
+     "HIGH_UTILIZATION",
+     "CAPACITY_FAILURES",
+     "FRAGMENTATION_FAILURES",
+     "REJECTED_REQUESTS",
+     "HIGH_SEARCH_COST",
+     "INVALID_FREES",
+     "REALLOC_MOVES",
+     "MANY_SMALL_HOLES"
+    ]
+   }
+  },
+  {
+   "id": "checkerboard_first_fit",
+   "description": "50 equal blocks fill the heap, every other one is freed, then a block larger than any hole is requested: classic external fragmentation. Hole layout is identical for every strategy.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "mn p 50 100",
+    "feven p 50",
+    "m big 500"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "FRAGMENTATION_FAILURES",
+     "MANY_SMALL_HOLES",
+     "HIGH_METADATA_OVERHEAD"
+    ],
+    "must_not_have": [
+     "CAPACITY_FAILURES",
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "checkerboard_best_fit",
+   "description": "50 equal blocks fill the heap, every other one is freed, then a block larger than any hole is requested: classic external fragmentation. Hole layout is identical for every strategy.",
+   "capacity": 8192,
+   "strategy": "best_fit",
+   "ops": [
+    "mn p 50 100",
+    "feven p 50",
+    "m big 500"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "FRAGMENTATION_FAILURES",
+     "MANY_SMALL_HOLES",
+     "HIGH_METADATA_OVERHEAD"
+    ],
+    "must_not_have": [
+     "CAPACITY_FAILURES",
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "checkerboard_worst_fit",
+   "description": "50 equal blocks fill the heap, every other one is freed, then a block larger than any hole is requested: classic external fragmentation. Hole layout is identical for every strategy.",
+   "capacity": 8192,
+   "strategy": "worst_fit",
+   "ops": [
+    "mn p 50 100",
+    "feven p 50",
+    "m big 500"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "FRAGMENTATION_FAILURES",
+     "MANY_SMALL_HOLES",
+     "HIGH_METADATA_OVERHEAD"
+    ],
+    "must_not_have": [
+     "CAPACITY_FAILURES",
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "checkerboard_next_fit",
+   "description": "50 equal blocks fill the heap, every other one is freed, then a block larger than any hole is requested: classic external fragmentation. Hole layout is identical for every strategy.",
+   "capacity": 8192,
+   "strategy": "next_fit",
+   "ops": [
+    "mn p 50 100",
+    "feven p 50",
+    "m big 500"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "FRAGMENTATION_FAILURES",
+     "MANY_SMALL_HOLES",
+     "HIGH_METADATA_OVERHEAD"
+    ],
+    "must_not_have": [
+     "CAPACITY_FAILURES",
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "capacity_exhaustion",
+   "description": "Second request is larger than all remaining free memory: a capacity failure, not fragmentation.",
+   "capacity": 1024,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 600",
+    "m b 600"
+   ],
+   "expect": {
+    "must_have": [
+     "CAPACITY_FAILURES"
+    ],
+    "must_not_have": [
+     "FRAGMENTATION_FAILURES",
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "request_larger_than_heap",
+   "description": "A request bigger than the whole arena.",
+   "capacity": 1024,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 5000"
+   ],
+   "expect": {
+    "must_have": [
+     "CAPACITY_FAILURES"
+    ],
+    "must_not_have": [
+     "FRAGMENTATION_FAILURES",
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "near_full_heap",
+   "description": "One block leaves only a sliver free.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 3900"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_UTILIZATION"
+    ],
+    "must_not_have": [
+     "CAPACITY_FAILURES",
+     "HIGH_EXTERNAL_FRAGMENTATION"
+    ]
+   }
+  },
+  {
+   "id": "single_block_fills_heap",
+   "description": "One allocation consumes the arena exactly (no free blocks).",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 4048"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_UTILIZATION"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "FRAGMENTATION_FAILURES"
+    ]
+   }
+  },
+  {
+   "id": "tiny_heap_fully_used",
+   "description": "A 64-byte arena holds one 16-byte block plus its 48-byte header: metadata dominates.",
+   "capacity": 64,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 16"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_METADATA_OVERHEAD",
+     "HIGH_UTILIZATION"
+    ],
+    "must_not_have": [
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "internal_fragmentation_high",
+   "description": "17-byte requests occupy 32-byte blocks (47% slack).",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "mn s 10 17"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_INTERNAL_FRAGMENTATION"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "CAPACITY_FAILURES"
+    ]
+   }
+  },
+  {
+   "id": "aligned_requests_no_waste",
+   "description": "Requests that are multiples of 16 waste nothing.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "mn s 10 64"
+   ],
+   "expect": {
+    "must_have": [
+     "HEALTHY"
+    ],
+    "must_not_have": [
+     "HIGH_INTERNAL_FRAGMENTATION"
+    ]
+   }
+  },
+  {
+   "id": "metadata_overhead_small_blocks",
+   "description": "30 blocks of 16 bytes: each carries a 48-byte header.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "mn t 30 16"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_METADATA_OVERHEAD"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION"
+    ]
+   }
+  },
+  {
+   "id": "few_large_blocks_low_metadata",
+   "description": "Two big blocks in a big heap: headers are negligible.",
+   "capacity": 65536,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 20000",
+    "m b 20000"
+   ],
+   "expect": {
+    "must_have": [
+     "HEALTHY"
+    ],
+    "must_not_have": [
+     "HIGH_METADATA_OVERHEAD",
+     "HIGH_UTILIZATION"
+    ]
+   }
+  },
+  {
+   "id": "many_small_holes_not_fragmented",
+   "description": "Ten small holes plus one large tail: many holes but the largest free block is big, so external fragmentation stays low.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "mn p 20 100",
+    "feven p 20"
+   ],
+   "expect": {
+    "must_have": [
+     "MANY_SMALL_HOLES"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "FRAGMENTATION_FAILURES"
+    ]
+   }
+  },
+  {
+   "id": "coalescing_recovers_heap",
+   "description": "Three neighbours freed in order merge back into one block.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 100",
+    "m b 100",
+    "m c 100",
+    "f a",
+    "f b",
+    "f c"
+   ],
+   "expect": {
+    "must_have": [
+     "HEALTHY"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "MANY_SMALL_HOLES"
+    ]
+   }
+  },
+  {
+   "id": "stack_like_usage_is_healthy",
+   "description": "Five blocks freed in reverse order leave one contiguous free block.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "mn s 5 200",
+    "f s5",
+    "f s4",
+    "f s3",
+    "f s2",
+    "f s1"
+   ],
+   "expect": {
+    "must_have": [
+     "HEALTHY"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "MANY_SMALL_HOLES"
+    ]
+   }
+  },
+  {
+   "id": "double_free",
+   "description": "The same allocation freed twice.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 100",
+    "f a",
+    "f a"
+   ],
+   "expect": {
+    "must_have": [
+     "INVALID_FREES"
+    ],
+    "must_not_have": [
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "invalid_id_free",
+   "description": "Freeing an id that was never issued.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 100",
+    "fid 999999"
+   ],
+   "expect": {
+    "must_have": [
+     "INVALID_FREES"
+    ],
+    "must_not_have": [
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "zero_size_request",
+   "description": "A zero-byte request is rejected by design.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 0"
+   ],
+   "expect": {
+    "must_have": [
+     "REJECTED_REQUESTS"
+    ],
+    "must_not_have": [
+     "NO_ACTIVITY"
+    ]
+   }
+  },
+  {
+   "id": "overflow_request",
+   "description": "A size that overflows 64-bit arithmetic after alignment.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "m a 18446744073709551615"
+   ],
+   "expect": {
+    "must_have": [
+     "REJECTED_REQUESTS"
+    ],
+    "must_not_have": [
+     "NO_ACTIVITY"
+    ]
+   }
+  },
+  {
+   "id": "realloc_mostly_moves",
+   "description": "Growing neighbouring blocks cannot happen in place (their neighbours are allocated).",
+   "capacity": 16384,
+   "strategy": "first_fit",
+   "ops": [
+    "mn b 10 64",
+    "rn b 10 200"
+   ],
+   "expect": {
+    "must_have": [
+     "REALLOC_MOVES"
+    ],
+    "must_not_have": [
+     "INVALID_FREES"
+    ]
+   }
+  },
+  {
+   "id": "realloc_shrink_in_place",
+   "description": "Shrinking blocks never needs to move them.",
+   "capacity": 16384,
+   "strategy": "first_fit",
+   "ops": [
+    "mn b 6 1000",
+    "rn b 6 500"
+   ],
+   "expect": {
+    "must_have": [],
+    "must_not_have": [
+     "REALLOC_MOVES"
+    ]
+   }
+  },
+  {
+   "id": "high_search_cost",
+   "description": "75 small holes and 200 requests too big for any hole: every failed search walks the whole free list.",
+   "capacity": 32768,
+   "strategy": "first_fit",
+   "ops": [
+    "mn p 150 100",
+    "feven p 150",
+    "mn x 200 9000"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_SEARCH_COST",
+     "FRAGMENTATION_FAILURES"
+    ],
+    "must_not_have": [
+     "CAPACITY_FAILURES"
+    ]
+   }
+  },
+  {
+   "id": "mixed_failure_types",
+   "description": "One request fits the total free memory but no hole (fragmented); another exceeds the total (capacity).",
+   "capacity": 2048,
+   "strategy": "first_fit",
+   "ops": [
+    "mn p 20 40",
+    "feven p 20",
+    "m big 1000",
+    "m mid 300"
+   ],
+   "expect": {
+    "must_have": [
+     "CAPACITY_FAILURES",
+     "FRAGMENTATION_FAILURES"
+    ],
+    "must_not_have": [
+     "HEALTHY"
+    ]
+   }
+  },
+  {
+   "id": "fragmented_but_request_satisfied",
+   "description": "Same checkerboard, but freeing one more block merges three holes into one big enough hole, so the large request succeeds.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "mn p 50 100",
+    "feven p 50",
+    "f p3",
+    "m big 400"
+   ],
+   "expect": {
+    "must_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION"
+    ],
+    "must_not_have": [
+     "FRAGMENTATION_FAILURES",
+     "CAPACITY_FAILURES"
+    ]
+   }
+  },
+  {
+   "id": "balanced_workload_healthy",
+   "description": "Mixed sizes, a few holes, plenty of free tail.",
+   "capacity": 16384,
+   "strategy": "first_fit",
+   "ops": [
+    "mn a 10 100",
+    "mn b 10 300",
+    "fodd a 10"
+   ],
+   "expect": {
+    "must_have": [
+     "HEALTHY"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "HIGH_UTILIZATION",
+     "HIGH_METADATA_OVERHEAD"
+    ]
+   }
+  },
+  {
+   "id": "alloc_then_free_everything",
+   "description": "Everything allocated was freed: the heap is whole again.",
+   "capacity": 4096,
+   "strategy": "first_fit",
+   "ops": [
+    "mn a 8 100",
+    "fodd a 8",
+    "feven a 8"
+   ],
+   "expect": {
+    "must_have": [
+     "HEALTHY"
+    ],
+    "must_not_have": [
+     "HIGH_EXTERNAL_FRAGMENTATION",
+     "MANY_SMALL_HOLES",
+     "HIGH_UTILIZATION"
+    ]
+   }
+  },
+  {
+   "id": "many_cheap_searches",
+   "description": "100 allocations each find a fit at the first free block: lots of searches but a very short free list, so search cost stays low.",
+   "capacity": 8192,
+   "strategy": "first_fit",
+   "ops": [
+    "mn s 100 16"
+   ],
+   "expect": {
+    "must_have": [],
+    "must_not_have": [
+     "HIGH_SEARCH_COST"
+    ]
+   }
+  }
+ ]
+}

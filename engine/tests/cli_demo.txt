@@ -1,0 +1,15 @@
+# Memora CLI demo: fragmentation under First Fit
+init 1024 first
+malloc 100
+malloc 100
+malloc 100
+malloc 100
+map
+free 2
+free 4
+map
+malloc 200
+stats
+realloc 3 150
+free 2
+validate

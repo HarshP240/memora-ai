@@ -1,0 +1,42 @@
+> init 1024 first
+heap ready: first_fit, 1024 bytes
+> malloc 100
+malloc 100 -> ok
+> malloc 100
+malloc 100 -> ok
+> malloc 100
+malloc 100 -> ok
+> malloc 100
+malloc 100 -> ok
+> map
+[M#########M#########M#########M#########M.......................]
+#    header   payload  capacity  requested id     state
+0    0        48       112       100       1      allocated (internal frag 12)
+1    160      208      112       100       2      allocated (internal frag 12)
+2    320      368      112       100       3      allocated (internal frag 12)
+3    480      528      112       100       4      allocated (internal frag 12)
+4    640      688      336       -         -      free
+> free 2
+free 2 -> ok
+> free 4
+free 4 -> ok
+> map
+[M#########M.........M#########M.................................]
+#    header   payload  capacity  requested id     state
+0    0        48       112       100       1      allocated (internal frag 12)
+1    160      208      112       -         -      free
+2    320      368      112       100       3      allocated (internal frag 12)
+3    480      528      496       -         -      free
+> malloc 200
+malloc 200 -> ok
+> stats
+capacity=1024 metadata=240 allocated_capacity=432 requested=400 free=352
+active=3 blocks=5 free_blocks=2 largest_free=240 smallest_free=112
+external_frag=0.3182 internal_frag=0.0741 utilization=0.3906 success_rate=1.0000
+splits=5 coalesces=1 avg_blocks_searched=1.20 peak_requested=400
+> realloc 3 150
+realloc 3 150 -> ok
+> free 2
+free 2 -> ERROR double free
+> validate
+validate -> heap OK

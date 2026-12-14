@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Semantic design tokens. Dark is the default; `html.light` swaps the values (no per-component dark: variants). */
+:root, html.dark {
+  --bg: #090d14; --sidebar: #0e141e; --card: #121a26; --card-2: #17212f; --border: #233044;
+  --fg: #f1f5f9; --muted: #94a3b8;
+  --primary: #2563eb; --link: #60a5fa; --cyan: #22d3ee; --success: #10b981; --warning: #f59e0b; --danger: #dc2626; --bad: #f87171; --meta: #64748b;
+  color-scheme: dark;
+}
+html.light {
+  --bg: #f4f6fa; --sidebar: #ffffff; --card: #ffffff; --card-2: #eef2f7; --border: #d3dce8;
+  --fg: #0f172a; --muted: #475569;
+  --primary: #2563eb; --link: #1d4ed8; --cyan: #0e7490; --success: #065f46; --warning: #b45309; --danger: #b91c1c; --bad: #b91c1c; --meta: #64748b;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-sidebar: var(--sidebar); --color-card: var(--card); --color-card2: var(--card-2);
+  --color-border: var(--border); --color-fg: var(--fg); --color-muted: var(--muted);
+  --color-primary: var(--primary); --color-link: var(--link); --color-bad: var(--bad); --color-cyan: var(--cyan); --color-success: var(--success);
+  --color-warning: var(--warning); --color-danger: var(--danger); --color-meta: var(--meta);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/*
+ * Memory segment styles. Colour is never the only channel: every state also has a distinct texture.
+ *   metadata  -> grey + dense diagonal lines     used     -> blue, solid
+ *   internal  -> orange + wide diagonal hatch    free     -> green + dots
+ */
+.seg-meta     { background: repeating-linear-gradient(135deg, var(--meta) 0 2px, color-mix(in srgb, var(--meta) 55%, black) 2px 4px); }
+.seg-used     { background: var(--primary); }
+.seg-internal { background: repeating-linear-gradient(45deg, var(--warning) 0 4px, color-mix(in srgb, var(--warning) 45%, black) 4px 8px); }
+.seg-free     { background-color: color-mix(in srgb, var(--success) 70%, var(--card)); background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1.2px); background-size: 6px 6px; }
+.seg-fail     { background: repeating-linear-gradient(90deg, var(--danger) 0 3px, transparent 3px 6px); }
+
+@keyframes block-in { from { opacity: 0; transform: scaleY(.6); } to { opacity: 1; transform: scaleY(1); } }
+.block-enter { animation: block-in .25s ease-out; }
+.heap-block { transition: left .25s ease, width .25s ease, outline-color .15s; }
+@media (prefers-reduced-motion: reduce) { .heap-block, .block-enter { transition: none; animation: none; } }

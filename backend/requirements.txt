@@ -1,0 +1,10 @@
+# Runtime dependencies — versions are the ones the test-suite was run against.
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+SQLAlchemy==2.1.10
+alembic==1.20.1
+anthropic==2.20.0
+psycopg[binary]==3.3.10
+httpx==0.29.0

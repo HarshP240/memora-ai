@@ -1,0 +1,4162 @@
+{
+  "components": {
+    "schemas": {
+      "AIAnalysis": {
+        "additionalProperties": false,
+        "description": "Strict output schema (also used for the offline narrative). Unknown fields are rejected.",
+        "properties": {
+          "finding_notes": {
+            "items": {
+              "$ref": "#/components/schemas/FindingNote"
+            },
+            "maxItems": 20,
+            "title": "Finding Notes",
+            "type": "array"
+          },
+          "limitations": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Limitations",
+            "type": "string"
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 6,
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "summary": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "finding_notes",
+          "suggestions"
+        ],
+        "title": "AIAnalysis",
+        "type": "object"
+      },
+      "AIStatus": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "offline_always_available": {
+            "title": "Offline Always Available",
+            "type": "boolean"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "available",
+          "offline_always_available",
+          "model",
+          "label"
+        ],
+        "title": "AIStatus",
+        "type": "object"
+      },
+      "Agg": {
+        "properties": {
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "median": {
+            "title": "Median",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          }
+        },
+        "required": [
+          "median",
+          "min",
+          "max"
+        ],
+        "title": "Agg",
+        "type": "object"
+      },
+      "AllocateIn": {
+        "properties": {
+          "repeat": {
+            "default": 1,
+            "description": "Allocate this many blocks of `size` (bounded by server limit)",
+            "minimum": 1.0,
+            "title": "Repeat",
+            "type": "integer"
+          },
+          "size": {
+            "description": "Bytes requested",
+            "maximum": 4.611686018427388e+18,
+            "minimum": 1.0,
+            "title": "Size",
+            "type": "integer"
+          },
+          "zero_fill": {
+            "default": false,
+            "description": "Use calloc semantics",
+            "title": "Zero Fill",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "size"
+        ],
+        "title": "AllocateIn",
+        "type": "object"
+      },
+      "AllocateOut": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/OperationResult"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "title": "AllocateOut",
+        "type": "object"
+      },
+      "AnalysisOut": {
+        "properties": {
+          "diagnostics": {
+            "$ref": "#/components/schemas/Diagnostics"
+          },
+          "narrative": {
+            "$ref": "#/components/schemas/Narrative"
+          }
+        },
+        "required": [
+          "diagnostics",
+          "narrative"
+        ],
+        "title": "AnalysisOut",
+        "type": "object"
+      },
+      "AnalysisRequest": {
+        "properties": {
+          "use_ai": {
+            "default": true,
+            "description": "Ask the configured AI provider for a narrative (falls back to offline if unavailable)",
+            "title": "Use Ai",
+            "type": "boolean"
+          }
+        },
+        "title": "AnalysisRequest",
+        "type": "object"
+      },
+      "BenchmarkCreate": {
+        "properties": {
+          "capacity": {
+            "anyOf": [
+              {
+                "minimum": 4096.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity"
+          },
+          "max_size": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Size"
+          },
+          "min_size": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Size"
+          },
+          "num_ops": {
+            "anyOf": [
+              {
+                "minimum": 100.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Num Ops"
+          },
+          "p_alloc": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Alloc"
+          },
+          "p_free": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Free"
+          },
+          "p_realloc": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Realloc"
+          },
+          "repetitions": {
+            "default": 5,
+            "description": "Timed runs per strategy (server limit applies)",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Repetitions",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 1,
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "strategies": {
+            "items": {
+              "$ref": "#/components/schemas/Strategy"
+            },
+            "minItems": 1,
+            "title": "Strategies",
+            "type": "array"
+          },
+          "warmups": {
+            "default": 1,
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Warmups",
+            "type": "integer"
+          },
+          "workload": {
+            "title": "Workload",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workload"
+        ],
+        "title": "BenchmarkCreate",
+        "type": "object"
+      },
+      "BenchmarkList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkRunSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "BenchmarkList",
+        "type": "object"
+      },
+      "BenchmarkMetrics": {
+        "properties": {
+          "alloc_attempts": {
+            "title": "Alloc Attempts",
+            "type": "integer"
+          },
+          "alloc_fail_capacity": {
+            "title": "Alloc Fail Capacity",
+            "type": "integer"
+          },
+          "alloc_fail_fragmented": {
+            "title": "Alloc Fail Fragmented",
+            "type": "integer"
+          },
+          "alloc_failures": {
+            "title": "Alloc Failures",
+            "type": "integer"
+          },
+          "alloc_successes": {
+            "title": "Alloc Successes",
+            "type": "integer"
+          },
+          "allocated_capacity_bytes": {
+            "title": "Allocated Capacity Bytes",
+            "type": "integer"
+          },
+          "allocation_success_rate": {
+            "title": "Allocation Success Rate",
+            "type": "number"
+          },
+          "avg_blocks_searched": {
+            "title": "Avg Blocks Searched",
+            "type": "number"
+          },
+          "block_count": {
+            "title": "Block Count",
+            "type": "integer"
+          },
+          "blocks_searched_max": {
+            "title": "Blocks Searched Max",
+            "type": "integer"
+          },
+          "blocks_searched_total": {
+            "title": "Blocks Searched Total",
+            "type": "integer"
+          },
+          "coalesces": {
+            "title": "Coalesces",
+            "type": "integer"
+          },
+          "external_fragmentation": {
+            "title": "External Fragmentation",
+            "type": "number"
+          },
+          "free_block_count": {
+            "title": "Free Block Count",
+            "type": "integer"
+          },
+          "free_bytes": {
+            "title": "Free Bytes",
+            "type": "integer"
+          },
+          "free_errors": {
+            "title": "Free Errors",
+            "type": "integer"
+          },
+          "free_successes": {
+            "title": "Free Successes",
+            "type": "integer"
+          },
+          "internal_fragmentation_bytes": {
+            "title": "Internal Fragmentation Bytes",
+            "type": "integer"
+          },
+          "internal_fragmentation_ratio": {
+            "title": "Internal Fragmentation Ratio",
+            "type": "number"
+          },
+          "largest_free_block": {
+            "title": "Largest Free Block",
+            "type": "integer"
+          },
+          "memory_utilization": {
+            "title": "Memory Utilization",
+            "type": "number"
+          },
+          "metadata_bytes": {
+            "title": "Metadata Bytes",
+            "type": "integer"
+          },
+          "peak_active_allocations": {
+            "title": "Peak Active Allocations",
+            "type": "integer"
+          },
+          "peak_allocated_capacity_bytes": {
+            "title": "Peak Allocated Capacity Bytes",
+            "type": "integer"
+          },
+          "peak_requested_bytes": {
+            "title": "Peak Requested Bytes",
+            "type": "integer"
+          },
+          "realloc_attempts": {
+            "title": "Realloc Attempts",
+            "type": "integer"
+          },
+          "realloc_failures": {
+            "title": "Realloc Failures",
+            "type": "integer"
+          },
+          "realloc_in_place": {
+            "title": "Realloc In Place",
+            "type": "integer"
+          },
+          "realloc_moved": {
+            "title": "Realloc Moved",
+            "type": "integer"
+          },
+          "realloc_successes": {
+            "title": "Realloc Successes",
+            "type": "integer"
+          },
+          "requested_bytes": {
+            "title": "Requested Bytes",
+            "type": "integer"
+          },
+          "splits": {
+            "title": "Splits",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "alloc_attempts",
+          "alloc_successes",
+          "alloc_failures",
+          "alloc_fail_capacity",
+          "alloc_fail_fragmented",
+          "free_successes",
+          "free_errors",
+          "realloc_attempts",
+          "realloc_successes",
+          "realloc_failures",
+          "realloc_in_place",
+          "realloc_moved",
+          "splits",
+          "coalesces",
+          "blocks_searched_total",
+          "blocks_searched_max",
+          "peak_requested_bytes",
+          "peak_allocated_capacity_bytes",
+          "peak_active_allocations",
+          "block_count",
+          "free_block_count",
+          "free_bytes",
+          "largest_free_block",
+          "requested_bytes",
+          "allocated_capacity_bytes",
+          "internal_fragmentation_bytes",
+          "metadata_bytes",
+          "external_fragmentation",
+          "internal_fragmentation_ratio",
+          "memory_utilization",
+          "avg_blocks_searched",
+          "allocation_success_rate"
+        ],
+        "title": "BenchmarkMetrics",
+        "type": "object"
+      },
+      "BenchmarkResultOut": {
+        "properties": {
+          "deterministic_consistent": {
+            "title": "Deterministic Consistent",
+            "type": "boolean"
+          },
+          "heap_valid": {
+            "title": "Heap Valid",
+            "type": "boolean"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/BenchmarkMetrics"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "strategy": {
+            "title": "Strategy",
+            "type": "string"
+          },
+          "timing": {
+            "$ref": "#/components/schemas/TimingOut"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/TrendPoint"
+            },
+            "title": "Trend",
+            "type": "array"
+          }
+        },
+        "required": [
+          "strategy",
+          "skipped",
+          "heap_valid",
+          "deterministic_consistent",
+          "metrics",
+          "timing",
+          "trend"
+        ],
+        "title": "BenchmarkResultOut",
+        "type": "object"
+      },
+      "BenchmarkRunOut": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/EffectiveConfig"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "engine_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Engine Version"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "op_counts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpCountsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repetitions": {
+            "title": "Repetitions",
+            "type": "integer"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkResultOut"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sequence_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sequence Hash"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "strategies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Strategies",
+            "type": "array"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SummaryOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timer_overhead_ns": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timer Overhead Ns"
+          },
+          "warmups": {
+            "title": "Warmups",
+            "type": "integer"
+          },
+          "workload": {
+            "title": "Workload",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workload",
+          "status",
+          "error",
+          "seed",
+          "repetitions",
+          "warmups",
+          "strategies",
+          "config",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "sequence_hash",
+          "op_counts",
+          "engine_version",
+          "timer_overhead_ns",
+          "results",
+          "summary"
+        ],
+        "title": "BenchmarkRunOut",
+        "type": "object"
+      },
+      "BenchmarkRunSummary": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/EffectiveConfig"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "repetitions": {
+            "title": "Repetitions",
+            "type": "integer"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "strategies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Strategies",
+            "type": "array"
+          },
+          "warmups": {
+            "title": "Warmups",
+            "type": "integer"
+          },
+          "workload": {
+            "title": "Workload",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workload",
+          "status",
+          "error",
+          "seed",
+          "repetitions",
+          "warmups",
+          "strategies",
+          "config",
+          "created_at",
+          "started_at",
+          "finished_at"
+        ],
+        "title": "BenchmarkRunSummary",
+        "type": "object"
+      },
+      "BlockOut": {
+        "properties": {
+          "alloc_id": {
+            "title": "Alloc Id",
+            "type": "integer"
+          },
+          "created_op": {
+            "title": "Created Op",
+            "type": "integer"
+          },
+          "header_offset": {
+            "title": "Header Offset",
+            "type": "integer"
+          },
+          "internal_fragmentation": {
+            "title": "Internal Fragmentation",
+            "type": "integer"
+          },
+          "payload_capacity": {
+            "title": "Payload Capacity",
+            "type": "integer"
+          },
+          "payload_offset": {
+            "title": "Payload Offset",
+            "type": "integer"
+          },
+          "requested": {
+            "title": "Requested",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "header_offset",
+          "payload_offset",
+          "payload_capacity",
+          "requested",
+          "alloc_id",
+          "created_op",
+          "internal_fragmentation",
+          "status"
+        ],
+        "title": "BlockOut",
+        "type": "object"
+      },
+      "Diagnostics": {
+        "properties": {
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "hole_histogram": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/HoleBucket"
+            },
+            "title": "Hole Histogram",
+            "type": "array"
+          },
+          "note": {
+            "default": "Computed by deterministic rules from measured engine data; no AI involved.",
+            "title": "Note",
+            "type": "string"
+          },
+          "rules_version": {
+            "default": "1",
+            "title": "Rules Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "findings"
+        ],
+        "title": "Diagnostics",
+        "type": "object"
+      },
+      "EffectiveConfig": {
+        "properties": {
+          "capacity": {
+            "title": "Capacity",
+            "type": "integer"
+          },
+          "max_size": {
+            "title": "Max Size",
+            "type": "integer"
+          },
+          "min_size": {
+            "title": "Min Size",
+            "type": "integer"
+          },
+          "num_ops": {
+            "title": "Num Ops",
+            "type": "integer"
+          },
+          "p_alloc": {
+            "title": "P Alloc",
+            "type": "number"
+          },
+          "p_free": {
+            "title": "P Free",
+            "type": "number"
+          },
+          "p_realloc": {
+            "title": "P Realloc",
+            "type": "number"
+          }
+        },
+        "required": [
+          "capacity",
+          "num_ops",
+          "min_size",
+          "max_size",
+          "p_alloc",
+          "p_free",
+          "p_realloc"
+        ],
+        "title": "EffectiveConfig",
+        "type": "object"
+      },
+      "Evidence": {
+        "properties": {
+          "metric": {
+            "description": "Metric name as produced by the engine (or '<strategy>.<metric>' for benchmarks)",
+            "title": "Metric",
+            "type": "string"
+          },
+          "unit": {
+            "default": "count",
+            "enum": [
+              "bytes",
+              "ratio",
+              "count",
+              "ns",
+              "per_second",
+              "text"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "metric",
+          "value"
+        ],
+        "title": "Evidence",
+        "type": "object"
+      },
+      "Finding": {
+        "properties": {
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "id": {
+            "description": "Stable rule identifier, e.g. HIGH_EXTERNAL_FRAGMENTATION",
+            "title": "Id",
+            "type": "string"
+          },
+          "recommendation": {
+            "title": "Recommendation",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "critical"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "title",
+          "explanation",
+          "recommendation",
+          "evidence"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "FindingNote": {
+        "additionalProperties": false,
+        "properties": {
+          "explanation": {
+            "maxLength": 900,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "finding_id": {
+            "maxLength": 64,
+            "title": "Finding Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "finding_id",
+          "explanation"
+        ],
+        "title": "FindingNote",
+        "type": "object"
+      },
+      "FreeIn": {
+        "properties": {
+          "allocation_id": {
+            "maximum": 4.611686018427388e+18,
+            "minimum": 0.0,
+            "title": "Allocation Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "allocation_id"
+        ],
+        "title": "FreeIn",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthOut": {
+        "properties": {
+          "active_workers": {
+            "title": "Active Workers",
+            "type": "integer"
+          },
+          "database": {
+            "title": "Database",
+            "type": "string"
+          },
+          "engine_version": {
+            "title": "Engine Version",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "engine_version",
+          "database",
+          "active_workers"
+        ],
+        "title": "HealthOut",
+        "type": "object"
+      },
+      "HeapStats": {
+        "properties": {
+          "active_allocations": {
+            "title": "Active Allocations",
+            "type": "integer"
+          },
+          "alloc_attempts": {
+            "title": "Alloc Attempts",
+            "type": "integer"
+          },
+          "alloc_fail_capacity": {
+            "title": "Alloc Fail Capacity",
+            "type": "integer"
+          },
+          "alloc_fail_fragmented": {
+            "title": "Alloc Fail Fragmented",
+            "type": "integer"
+          },
+          "alloc_failures": {
+            "title": "Alloc Failures",
+            "type": "integer"
+          },
+          "alloc_successes": {
+            "title": "Alloc Successes",
+            "type": "integer"
+          },
+          "allocated_capacity_bytes": {
+            "title": "Allocated Capacity Bytes",
+            "type": "integer"
+          },
+          "allocation_success_rate": {
+            "title": "Allocation Success Rate",
+            "type": "number"
+          },
+          "avg_allocation_size": {
+            "title": "Avg Allocation Size",
+            "type": "number"
+          },
+          "avg_blocks_searched": {
+            "title": "Avg Blocks Searched",
+            "type": "number"
+          },
+          "avg_live_allocation_size": {
+            "title": "Avg Live Allocation Size",
+            "type": "number"
+          },
+          "block_count": {
+            "title": "Block Count",
+            "type": "integer"
+          },
+          "blocks_searched_max": {
+            "title": "Blocks Searched Max",
+            "type": "integer"
+          },
+          "blocks_searched_total": {
+            "title": "Blocks Searched Total",
+            "type": "integer"
+          },
+          "capacity_bytes": {
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "coalesces": {
+            "title": "Coalesces",
+            "type": "integer"
+          },
+          "external_fragmentation": {
+            "title": "External Fragmentation",
+            "type": "number"
+          },
+          "free_block_count": {
+            "title": "Free Block Count",
+            "type": "integer"
+          },
+          "free_bytes": {
+            "title": "Free Bytes",
+            "type": "integer"
+          },
+          "free_errors": {
+            "title": "Free Errors",
+            "type": "integer"
+          },
+          "free_successes": {
+            "title": "Free Successes",
+            "type": "integer"
+          },
+          "header_bytes_per_block": {
+            "title": "Header Bytes Per Block",
+            "type": "integer"
+          },
+          "internal_fragmentation_bytes": {
+            "title": "Internal Fragmentation Bytes",
+            "type": "integer"
+          },
+          "internal_fragmentation_ratio": {
+            "title": "Internal Fragmentation Ratio",
+            "type": "number"
+          },
+          "largest_free_block": {
+            "title": "Largest Free Block",
+            "type": "integer"
+          },
+          "memory_utilization": {
+            "title": "Memory Utilization",
+            "type": "number"
+          },
+          "metadata_bytes": {
+            "title": "Metadata Bytes",
+            "type": "integer"
+          },
+          "op_seq": {
+            "title": "Op Seq",
+            "type": "integer"
+          },
+          "ops_per_second": {
+            "title": "Ops Per Second",
+            "type": "number"
+          },
+          "peak_active_allocations": {
+            "title": "Peak Active Allocations",
+            "type": "integer"
+          },
+          "peak_allocated_capacity_bytes": {
+            "title": "Peak Allocated Capacity Bytes",
+            "type": "integer"
+          },
+          "peak_requested_bytes": {
+            "title": "Peak Requested Bytes",
+            "type": "integer"
+          },
+          "realloc_attempts": {
+            "title": "Realloc Attempts",
+            "type": "integer"
+          },
+          "realloc_failures": {
+            "title": "Realloc Failures",
+            "type": "integer"
+          },
+          "realloc_in_place": {
+            "title": "Realloc In Place",
+            "type": "integer"
+          },
+          "realloc_moved": {
+            "title": "Realloc Moved",
+            "type": "integer"
+          },
+          "realloc_successes": {
+            "title": "Realloc Successes",
+            "type": "integer"
+          },
+          "rejected_requests": {
+            "title": "Rejected Requests",
+            "type": "integer"
+          },
+          "requested_bytes": {
+            "title": "Requested Bytes",
+            "type": "integer"
+          },
+          "search_events": {
+            "title": "Search Events",
+            "type": "integer"
+          },
+          "smallest_free_block": {
+            "title": "Smallest Free Block",
+            "type": "integer"
+          },
+          "splits": {
+            "title": "Splits",
+            "type": "integer"
+          },
+          "timed_calls": {
+            "title": "Timed Calls",
+            "type": "integer"
+          },
+          "total_requested_ever": {
+            "title": "Total Requested Ever",
+            "type": "integer"
+          },
+          "total_time_ns": {
+            "title": "Total Time Ns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "capacity_bytes",
+          "header_bytes_per_block",
+          "metadata_bytes",
+          "allocated_capacity_bytes",
+          "requested_bytes",
+          "free_bytes",
+          "internal_fragmentation_bytes",
+          "active_allocations",
+          "block_count",
+          "free_block_count",
+          "largest_free_block",
+          "smallest_free_block",
+          "peak_requested_bytes",
+          "peak_allocated_capacity_bytes",
+          "peak_active_allocations",
+          "op_seq",
+          "alloc_attempts",
+          "alloc_successes",
+          "alloc_failures",
+          "alloc_fail_capacity",
+          "alloc_fail_fragmented",
+          "rejected_requests",
+          "free_successes",
+          "free_errors",
+          "realloc_attempts",
+          "realloc_successes",
+          "realloc_failures",
+          "realloc_in_place",
+          "realloc_moved",
+          "splits",
+          "coalesces",
+          "search_events",
+          "blocks_searched_total",
+          "blocks_searched_max",
+          "total_requested_ever",
+          "total_time_ns",
+          "timed_calls",
+          "avg_allocation_size",
+          "avg_live_allocation_size",
+          "avg_blocks_searched",
+          "allocation_success_rate",
+          "external_fragmentation",
+          "internal_fragmentation_ratio",
+          "memory_utilization",
+          "ops_per_second"
+        ],
+        "title": "HeapStats",
+        "type": "object"
+      },
+      "HoleBucket": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Bytes"
+          },
+          "min_bytes": {
+            "title": "Min Bytes",
+            "type": "integer"
+          },
+          "total_bytes": {
+            "title": "Total Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "min_bytes",
+          "max_bytes",
+          "count",
+          "total_bytes"
+        ],
+        "title": "HoleBucket",
+        "type": "object"
+      },
+      "InitializeIn": {
+        "properties": {
+          "capacity_bytes": {
+            "minimum": 64.0,
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy",
+            "default": "first_fit"
+          }
+        },
+        "required": [
+          "capacity_bytes"
+        ],
+        "title": "InitializeIn",
+        "type": "object"
+      },
+      "LatencyAgg": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "max_ns": {
+            "title": "Max Ns",
+            "type": "number"
+          },
+          "mean_ns": {
+            "title": "Mean Ns",
+            "type": "number"
+          },
+          "median_ns": {
+            "title": "Median Ns",
+            "type": "number"
+          },
+          "min_ns": {
+            "title": "Min Ns",
+            "type": "number"
+          },
+          "p95_ns": {
+            "title": "P95 Ns",
+            "type": "number"
+          },
+          "p99_ns": {
+            "title": "P99 Ns",
+            "type": "number"
+          }
+        },
+        "required": [
+          "count",
+          "min_ns",
+          "median_ns",
+          "p95_ns",
+          "p99_ns",
+          "max_ns",
+          "mean_ns"
+        ],
+        "title": "LatencyAgg",
+        "type": "object"
+      },
+      "LatencyOut": {
+        "properties": {
+          "alloc": {
+            "$ref": "#/components/schemas/LatencyStats"
+          },
+          "free": {
+            "$ref": "#/components/schemas/LatencyStats"
+          },
+          "realloc": {
+            "$ref": "#/components/schemas/LatencyStats"
+          }
+        },
+        "required": [
+          "alloc",
+          "free",
+          "realloc"
+        ],
+        "title": "LatencyOut",
+        "type": "object"
+      },
+      "LatencyStats": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "max_ns": {
+            "title": "Max Ns",
+            "type": "integer"
+          },
+          "mean_ns": {
+            "title": "Mean Ns",
+            "type": "number"
+          },
+          "median_ns": {
+            "title": "Median Ns",
+            "type": "number"
+          },
+          "min_ns": {
+            "title": "Min Ns",
+            "type": "integer"
+          },
+          "p95_ns": {
+            "title": "P95 Ns",
+            "type": "number"
+          },
+          "p99_ns": {
+            "title": "P99 Ns",
+            "type": "number"
+          },
+          "sampled": {
+            "title": "Sampled",
+            "type": "integer"
+          },
+          "samples": {
+            "title": "Samples",
+            "type": "integer"
+          },
+          "total_ns": {
+            "title": "Total Ns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count",
+          "samples",
+          "sampled",
+          "min_ns",
+          "max_ns",
+          "total_ns",
+          "mean_ns",
+          "median_ns",
+          "p95_ns",
+          "p99_ns"
+        ],
+        "title": "LatencyStats",
+        "type": "object"
+      },
+      "LearnExampleOut": {
+        "properties": {
+          "capacity_bytes": {
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "compare_strategies": {
+            "title": "Compare Strategies",
+            "type": "boolean"
+          },
+          "concept": {
+            "title": "Concept",
+            "type": "string"
+          },
+          "default_strategy": {
+            "title": "Default Strategy",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "steps": {
+            "title": "Steps",
+            "type": "integer"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "concept",
+          "summary",
+          "capacity_bytes",
+          "default_strategy",
+          "steps",
+          "compare_strategies"
+        ],
+        "title": "LearnExampleOut",
+        "type": "object"
+      },
+      "LearnRunOut": {
+        "properties": {
+          "capacity_bytes": {
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "example_id": {
+            "title": "Example Id",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/LearnStepOut"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "strategy": {
+            "title": "Strategy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "example_id",
+          "strategy",
+          "capacity_bytes",
+          "steps"
+        ],
+        "title": "LearnRunOut",
+        "type": "object"
+      },
+      "LearnStepOut": {
+        "properties": {
+          "alloc_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alloc Id"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "op": {
+            "title": "Op",
+            "type": "string"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/SnapshotOut"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "label",
+          "explanation",
+          "op",
+          "ok",
+          "status",
+          "message",
+          "snapshot"
+        ],
+        "title": "LearnStepOut",
+        "type": "object"
+      },
+      "Narrative": {
+        "properties": {
+          "analysis": {
+            "$ref": "#/components/schemas/AIAnalysis"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          },
+          "grounding_checked": {
+            "title": "Grounding Checked",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "provider_requested": {
+            "enum": [
+              "offline",
+              "anthropic",
+              "ollama"
+            ],
+            "title": "Provider Requested",
+            "type": "string"
+          },
+          "provider_used": {
+            "enum": [
+              "offline",
+              "anthropic",
+              "ollama"
+            ],
+            "title": "Provider Used",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "fallback"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider_requested",
+          "provider_used",
+          "label",
+          "status",
+          "fallback_reason",
+          "grounding_checked",
+          "analysis"
+        ],
+        "title": "Narrative",
+        "type": "object"
+      },
+      "Observation": {
+        "properties": {
+          "better": {
+            "enum": [
+              "lower",
+              "higher"
+            ],
+            "title": "Better",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "leaders": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Leaders",
+            "type": "array"
+          },
+          "max_spread": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Spread"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "significance": {
+            "enum": [
+              "clear",
+              "tie",
+              "within_noise",
+              "noisy"
+            ],
+            "title": "Significance",
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "metric",
+          "label",
+          "better",
+          "values",
+          "leaders",
+          "significance",
+          "max_spread"
+        ],
+        "title": "Observation",
+        "type": "object"
+      },
+      "OpCountsOut": {
+        "properties": {
+          "alloc": {
+            "title": "Alloc",
+            "type": "integer"
+          },
+          "free": {
+            "title": "Free",
+            "type": "integer"
+          },
+          "peak_logical_live_bytes": {
+            "title": "Peak Logical Live Bytes",
+            "type": "integer"
+          },
+          "realloc": {
+            "title": "Realloc",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "alloc",
+          "free",
+          "realloc",
+          "total",
+          "peak_logical_live_bytes"
+        ],
+        "title": "OpCountsOut",
+        "type": "object"
+      },
+      "OperationList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OperationOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "OperationList",
+        "type": "object"
+      },
+      "OperationOut": {
+        "properties": {
+          "call_ns": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Worker-side time around the ctypes call (includes call overhead); NOT API/DB time",
+            "title": "Call Ns"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "engine_op": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Engine Op"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Id"
+          },
+          "result_status": {
+            "title": "Result Status",
+            "type": "string"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategy"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id"
+          }
+        },
+        "required": [
+          "seq",
+          "kind",
+          "result_status",
+          "created_at"
+        ],
+        "title": "OperationOut",
+        "type": "object"
+      },
+      "OperationResult": {
+        "description": "Outcome of one simulated operation. ok=false is a *valid simulation outcome* (e.g. an OOM or a\ndouble free the user deliberately triggered), so the HTTP status is still 200.",
+        "properties": {
+          "allocation_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allocation Id"
+          },
+          "call_ns": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Call Ns"
+          },
+          "engine_op": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Engine Op"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/HeapStats"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seq",
+          "kind",
+          "ok",
+          "status",
+          "message",
+          "allocation_id",
+          "engine_op",
+          "call_ns",
+          "stats"
+        ],
+        "title": "OperationResult",
+        "type": "object"
+      },
+      "PreviewOp": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "alloc",
+              "free",
+              "realloc"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          },
+          "slot": {
+            "title": "Slot",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "slot",
+          "size"
+        ],
+        "title": "PreviewOp",
+        "type": "object"
+      },
+      "ReallocateIn": {
+        "properties": {
+          "allocation_id": {
+            "maximum": 4.611686018427388e+18,
+            "minimum": 0.0,
+            "title": "Allocation Id",
+            "type": "integer"
+          },
+          "new_size": {
+            "maximum": 4.611686018427388e+18,
+            "minimum": 1.0,
+            "title": "New Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "allocation_id",
+          "new_size"
+        ],
+        "title": "ReallocateIn",
+        "type": "object"
+      },
+      "ReplayOut": {
+        "properties": {
+          "operation": {
+            "$ref": "#/components/schemas/OperationOut"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/SnapshotOut"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "upto": {
+            "title": "Upto",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "upto",
+          "total",
+          "operation",
+          "snapshot"
+        ],
+        "title": "ReplayOut",
+        "type": "object"
+      },
+      "SettingsOut": {
+        "description": "Read-only server limits. Contains no secrets and no filesystem paths.",
+        "properties": {
+          "ai_provider": {
+            "title": "Ai Provider",
+            "type": "string"
+          },
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "database": {
+            "title": "Database",
+            "type": "string"
+          },
+          "engine_version": {
+            "title": "Engine Version",
+            "type": "string"
+          },
+          "limits": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "title": "Limits",
+            "type": "object"
+          }
+        },
+        "required": [
+          "engine_version",
+          "api_version",
+          "database",
+          "limits",
+          "ai_provider"
+        ],
+        "title": "SettingsOut",
+        "type": "object"
+      },
+      "SimulationCreate": {
+        "properties": {
+          "capacity_bytes": {
+            "description": "Arena size in bytes (multiple of 16)",
+            "minimum": 64.0,
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy",
+            "default": "first_fit"
+          }
+        },
+        "required": [
+          "name",
+          "capacity_bytes"
+        ],
+        "title": "SimulationCreate",
+        "type": "object"
+      },
+      "SimulationDiagnostics": {
+        "properties": {
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "hole_histogram": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/HoleBucket"
+            },
+            "title": "Hole Histogram",
+            "type": "array"
+          },
+          "note": {
+            "default": "Computed by deterministic rules from measured engine data; no AI involved.",
+            "title": "Note",
+            "type": "string"
+          },
+          "rules_version": {
+            "default": "1",
+            "title": "Rules Version",
+            "type": "string"
+          },
+          "stats_op_seq": {
+            "title": "Stats Op Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "findings",
+          "stats_op_seq"
+        ],
+        "title": "SimulationDiagnostics",
+        "type": "object"
+      },
+      "SimulationOut": {
+        "properties": {
+          "capacity_bytes": {
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "op_count": {
+            "title": "Op Count",
+            "type": "integer"
+          },
+          "strategy": {
+            "title": "Strategy",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "capacity_bytes",
+          "strategy",
+          "op_count",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SimulationOut",
+        "type": "object"
+      },
+      "SimulationUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Strategy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "SimulationUpdate",
+        "type": "object"
+      },
+      "SnapshotOut": {
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/BlockOut"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "capacity_bytes": {
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "header_bytes_per_block": {
+            "title": "Header Bytes Per Block",
+            "type": "integer"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/HeapStats"
+          }
+        },
+        "required": [
+          "capacity_bytes",
+          "header_bytes_per_block",
+          "blocks",
+          "stats"
+        ],
+        "title": "SnapshotOut",
+        "type": "object"
+      },
+      "Strategy": {
+        "enum": [
+          "first_fit",
+          "best_fit",
+          "worst_fit",
+          "next_fit"
+        ],
+        "title": "Strategy",
+        "type": "string"
+      },
+      "SummaryOut": {
+        "properties": {
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "comparable": {
+            "title": "Comparable",
+            "type": "boolean"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "title": "Observations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "observations",
+          "notes",
+          "caveats",
+          "comparable"
+        ],
+        "title": "SummaryOut",
+        "type": "object"
+      },
+      "TimingOut": {
+        "properties": {
+          "alloc": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatencyAgg"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatencyAgg"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ops_per_second": {
+            "$ref": "#/components/schemas/Agg"
+          },
+          "ops_per_second_reps": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Ops Per Second Reps",
+            "type": "array"
+          },
+          "realloc": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatencyAgg"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ops_per_second",
+          "ops_per_second_reps",
+          "alloc",
+          "free",
+          "realloc"
+        ],
+        "title": "TimingOut",
+        "type": "object"
+      },
+      "TrendPoint": {
+        "properties": {
+          "alloc_failures": {
+            "title": "Alloc Failures",
+            "type": "integer"
+          },
+          "external_fragmentation": {
+            "title": "External Fragmentation",
+            "type": "number"
+          },
+          "free_block_count": {
+            "title": "Free Block Count",
+            "type": "integer"
+          },
+          "memory_utilization": {
+            "title": "Memory Utilization",
+            "type": "number"
+          },
+          "op": {
+            "title": "Op",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "op",
+          "external_fragmentation",
+          "memory_utilization",
+          "free_block_count",
+          "alloc_failures"
+        ],
+        "title": "TrendPoint",
+        "type": "object"
+      },
+      "ValidateOut": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "valid",
+          "message"
+        ],
+        "title": "ValidateOut",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkloadOut": {
+        "properties": {
+          "capacity": {
+            "title": "Capacity",
+            "type": "integer"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "free_policy": {
+            "title": "Free Policy",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "long_fraction": {
+            "title": "Long Fraction",
+            "type": "number"
+          },
+          "max_size": {
+            "title": "Max Size",
+            "type": "integer"
+          },
+          "min_size": {
+            "title": "Min Size",
+            "type": "integer"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "num_ops": {
+            "title": "Num Ops",
+            "type": "integer"
+          },
+          "p_alloc": {
+            "title": "P Alloc",
+            "type": "number"
+          },
+          "p_free": {
+            "title": "P Free",
+            "type": "number"
+          },
+          "p_realloc": {
+            "title": "P Realloc",
+            "type": "number"
+          },
+          "size_dist": {
+            "title": "Size Dist",
+            "type": "string"
+          },
+          "target_fill": {
+            "title": "Target Fill",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "description",
+          "mode",
+          "size_dist",
+          "free_policy",
+          "capacity",
+          "num_ops",
+          "min_size",
+          "max_size",
+          "p_alloc",
+          "p_free",
+          "p_realloc",
+          "target_fill",
+          "long_fraction"
+        ],
+        "title": "WorkloadOut",
+        "type": "object"
+      },
+      "WorkloadPreview": {
+        "properties": {
+          "capacity_bytes": {
+            "title": "Capacity Bytes",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "max_size": {
+            "title": "Max Size",
+            "type": "integer"
+          },
+          "ops": {
+            "items": {
+              "$ref": "#/components/schemas/PreviewOp"
+            },
+            "title": "Ops",
+            "type": "array"
+          },
+          "returned_ops": {
+            "title": "Returned Ops",
+            "type": "integer"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sequence_hash": {
+            "title": "Sequence Hash",
+            "type": "string"
+          },
+          "total_ops": {
+            "title": "Total Ops",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "seed",
+          "capacity_bytes",
+          "max_size",
+          "total_ops",
+          "returned_ops",
+          "sequence_hash",
+          "ops"
+        ],
+        "title": "WorkloadPreview",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Memory allocator simulation, diagnostics and benchmarking API.",
+    "title": "Memora AI API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/ai/status": {
+      "get": {
+        "description": "Which provider is configured and whether it is reachable. Never returns keys.",
+        "operationId": "ai_status_api_v1_ai_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AIStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ai Status",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/benchmarks": {
+      "get": {
+        "operationId": "list_benchmarks_api_v1_benchmarks_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Benchmarks",
+        "tags": [
+          "benchmarks"
+        ]
+      },
+      "post": {
+        "description": "Queue a run. It executes in an isolated process; poll GET /benchmarks/{id} until status is completed or failed.",
+        "operationId": "create_benchmark_api_v1_benchmarks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BenchmarkCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRunSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Benchmark",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/workloads": {
+      "get": {
+        "description": "The predefined workloads and their default parameters.",
+        "operationId": "benchmark_workloads_api_v1_benchmarks_workloads_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WorkloadOut"
+                  },
+                  "title": "Response Benchmark Workloads Api V1 Benchmarks Workloads Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Benchmark Workloads",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/workloads/{key}/preview": {
+      "get": {
+        "description": "The first `ops` logical operations of a workload at a small capacity (for the Playground runner).",
+        "operationId": "workload_preview_api_v1_benchmarks_workloads__key__preview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "seed",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "title": "Seed",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "capacity",
+            "required": false,
+            "schema": {
+              "default": 8192,
+              "maximum": 1048576,
+              "minimum": 1024,
+              "title": "Capacity",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ops",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Ops",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkloadPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Workload Preview",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/{run_id}": {
+      "delete": {
+        "operationId": "delete_benchmark_api_v1_benchmarks__run_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Benchmark",
+        "tags": [
+          "benchmarks"
+        ]
+      },
+      "get": {
+        "operationId": "get_benchmark_api_v1_benchmarks__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Benchmark",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/{run_id}/analysis": {
+      "post": {
+        "operationId": "benchmark_analysis_api_v1_benchmarks__run_id__analysis_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AnalysisRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Benchmark Analysis",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/{run_id}/diagnostics": {
+      "get": {
+        "operationId": "benchmark_diagnostics_api_v1_benchmarks__run_id__diagnostics_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnostics"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Benchmark Diagnostics",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/{run_id}/export": {
+      "get": {
+        "description": "Download measured data. JSON includes the generated summary; CSV has one row per strategy.",
+        "operationId": "export_benchmark_api_v1_benchmarks__run_id__export_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "enum": [
+                "csv",
+                "json"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Benchmark",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/learn/examples": {
+      "get": {
+        "operationId": "learn_examples_api_v1_learn_examples_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LearnExampleOut"
+                  },
+                  "title": "Response Learn Examples Api V1 Learn Examples Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Learn Examples",
+        "tags": [
+          "learn"
+        ]
+      }
+    },
+    "/api/v1/learn/examples/{example_id}/run": {
+      "post": {
+        "description": "Runs a fixed, server-defined script on the real engine. No user-supplied operations are executed.",
+        "operationId": "learn_run_api_v1_learn_examples__example_id__run_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "example_id",
+            "required": true,
+            "schema": {
+              "title": "Example Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "strategy",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Strategy"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Strategy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearnRunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Learn Run",
+        "tags": [
+          "learn"
+        ]
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "operationId": "server_settings_api_v1_settings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Server Settings",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/simulations": {
+      "get": {
+        "operationId": "list_simulations_api_v1_simulations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 120,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SimulationOut"
+                  },
+                  "title": "Response List Simulations Api V1 Simulations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Simulations",
+        "tags": [
+          "simulations"
+        ]
+      },
+      "post": {
+        "operationId": "create_simulation_api_v1_simulations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Simulation",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}": {
+      "delete": {
+        "operationId": "delete_simulation_api_v1_simulations__sim_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Simulation",
+        "tags": [
+          "simulations"
+        ]
+      },
+      "get": {
+        "operationId": "get_simulation_api_v1_simulations__sim_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Simulation",
+        "tags": [
+          "simulations"
+        ]
+      },
+      "patch": {
+        "operationId": "update_simulation_api_v1_simulations__sim_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Simulation",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/allocate": {
+      "post": {
+        "operationId": "allocate_api_v1_simulations__sim_id__allocate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllocateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Allocate",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/allocations/{allocation_id}": {
+      "get": {
+        "operationId": "get_allocation_api_v1_simulations__sim_id__allocations__allocation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "allocation_id",
+            "required": true,
+            "schema": {
+              "title": "Allocation Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Allocation",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/analysis": {
+      "post": {
+        "description": "Deterministic findings plus a narrative. The narrative is AI-generated only when a provider is configured and its output passed the grounding check.",
+        "operationId": "simulation_analysis_api_v1_simulations__sim_id__analysis_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AnalysisRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulation Analysis",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/diagnostics": {
+      "get": {
+        "description": "Deterministic findings (rule-based, no AI) with the evidence behind each one.",
+        "operationId": "simulation_diagnostics_api_v1_simulations__sim_id__diagnostics_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationDiagnostics"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulation Diagnostics",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/free": {
+      "post": {
+        "operationId": "free_api_v1_simulations__sim_id__free_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FreeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Free",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/initialize": {
+      "post": {
+        "operationId": "initialize_heap_api_v1_simulations__sim_id__initialize_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitializeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Initialize Heap",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/latency": {
+      "get": {
+        "description": "Engine-side latency (alloc/free/realloc). Excludes API, database and rendering time.",
+        "operationId": "latency_api_v1_simulations__sim_id__latency_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LatencyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latency",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/operations": {
+      "get": {
+        "operationId": "operations_api_v1_simulations__sim_id__operations_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "asc = oldest first (replay order); desc = newest first",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "asc",
+              "description": "asc = oldest first (replay order); desc = newest first",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Operations",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/reallocate": {
+      "post": {
+        "operationId": "reallocate_api_v1_simulations__sim_id__reallocate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReallocateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reallocate",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/replay": {
+      "get": {
+        "description": "The heap as it was after operation `upto`, rebuilt from the append-only log. Read-only.",
+        "operationId": "replay_api_v1_simulations__sim_id__replay_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "upto",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "title": "Upto",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Replay",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/reset": {
+      "post": {
+        "operationId": "reset_heap_api_v1_simulations__sim_id__reset_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reset Heap",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/snapshot": {
+      "get": {
+        "operationId": "snapshot_api_v1_simulations__sim_id__snapshot_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Snapshot",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/stats": {
+      "get": {
+        "operationId": "stats_api_v1_simulations__sim_id__stats_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeapStats"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Stats",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    "/api/v1/simulations/{sim_id}/validate": {
+      "get": {
+        "operationId": "validate_api_v1_simulations__sim_id__validate_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sim_id",
+            "required": true,
+            "schema": {
+              "title": "Sim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Validate",
+        "tags": [
+          "heap"
+        ]
+      }
+    }
+  }
+}

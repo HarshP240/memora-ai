@@ -1,0 +1,10 @@
+# Runs the CLI on a script and compares stdout with the golden file.
+execute_process(COMMAND ${CLI} INPUT_FILE ${SCRIPT} OUTPUT_VARIABLE out RESULT_VARIABLE rc)
+if(NOT rc EQUAL 0)
+  message(FATAL_ERROR "memora_cli exited with ${rc}")
+endif()
+file(READ ${EXPECTED} expected)
+if(NOT out STREQUAL expected)
+  file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/cli_actual.txt "${out}")
+  message(FATAL_ERROR "CLI output differs from golden file (actual saved to cli_actual.txt)")
+endif()
