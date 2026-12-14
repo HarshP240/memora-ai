@@ -11,9 +11,12 @@
 
 ## What was and was not verified
 Verified by running: the backend suite on SQLite and on PostgreSQL 16 (including both Alembic migrations), a clean engine build and clean `pip install` from `requirements.txt`, the backend booting against PostgreSQL, and `docker compose config`.
-**Not verified:** `docker build` of the two images and `docker compose up` (the development container had no Docker daemon). The GitHub Actions `docker` job builds both images and smoke-tests the stack; treat the Docker files as untested until that job has passed.
+**Verified later (2026-12-13, macOS arm64, Docker 29.1):** `docker compose up --build` built both images and started all three containers; `/api/v1/health` returned ok with the database reachable; a simulation was created, allocated into, freed and validated through the nginx proxy; the UI loaded and a Playwright run allocated through it. The GitHub Actions `docker` job has still not run.
 
-## Before any public hosting (not done)
+## Public demo: the static browser build (safe to host)
+`npm run build:browser` produces a static site (`frontend/dist-browser`) in which the C engine runs as WebAssembly and all data stays in the visitor's browser. It has no server, database, accounts or API key, so none of the hardening below applies to it: each visitor only ever touches their own copy. It is published by `.github/workflows/pages.yml` to GitHub Pages (free; one-time setup: repository Settings → Pages → Source: GitHub Actions). It uses hash URLs (`/#/playground`), so it also works from any other static host or sub-path. Details and limits: `docs/browser-build.md`.
+
+## Before any public hosting of the full stack (not done)
 This is a single-user tool. Do **not** expose it as is.
 1. **Authentication and authorisation** — every route is open. Add real auth (e.g. OAuth/OIDC or session cookies) and scope every simulation and benchmark to its owner; today any caller can read, replay or delete any simulation.
 2. **Per-user quotas** — limits are global (heap size, operations, workers, benchmark size). Add per-user and per-IP rate limits; the engine workers are CPU and memory consumers.

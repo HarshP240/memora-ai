@@ -2,6 +2,14 @@
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
+### Added — browser-only build (static, hostable demo)
+- `scripts/build_wasm.sh`: the unchanged C engine compiled to WebAssembly (pinned Emscripten 7.0.5, reproducible; output committed as `frontend/src/engine/memora.mjs`).
+- `frontend/src/engine/engine.ts`: binding with the same struct-size ABI check as the ctypes layer.
+- `frontend/src/local/`: TypeScript port of the backend services (op-log persistence with verified replay, LRU engine cache, workloads + SplitMix64, benchmark runner in a Web Worker, summary, heap and benchmark rules, offline narrative, learning scripts generated from the Python source). Selected at build time with `VITE_MEMORA_MODE=browser`; the server build tree-shakes it out.
+- Honesty: browser timer resolution is measured and reported; latency that is below one clock tick is shown as "not measurable" rather than as a tie.
+- Tests: 39 parity tests (workload hashes for 10 workloads × 2 seeds, three full benchmarks and the heap smoke test compared with the native backend; all 9 learning scripts' expectations) and 5 Playwright journeys against the static build (`playwright.browser.config.ts`).
+- `.github/workflows/pages.yml`: rebuild-and-diff the wasm, test, build, run the browser journeys, deploy to GitHub Pages.
+- UI wording for the browser build (where data lives, why there is no AI model); hash routing in that build.
 ### Added — Phase 7 (release engineering)
 - Dockerfiles (backend multi-stage, frontend + nginx), `docker-compose.yml` with PostgreSQL, `.dockerignore`.
 - GitHub Actions CI: engine sanitizers, backend on SQLite + PostgreSQL, frontend lint/typecheck/test/build, API-types drift check, Playwright + axe, Docker build and smoke test.

@@ -36,6 +36,13 @@ Legend: [x] done · [~] partial · [ ] not started
 
 ## Phase 7 — Docker/CI/README
 - [x] Dockerfiles, Compose, CI workflow, ESLint, deployment doc, README
-- [ ] **run `docker compose up --build` and the CI workflow for the first time and fix what breaks** (never executed)
+- [x] `docker compose up --build` run locally (macOS arm64): stack works
+- [ ] run the CI workflows on GitHub for the first time and fix what breaks
+
+## Browser-only build
+- [x] engine → WebAssembly, TS port of the services, Web Worker benchmarks, parity tests, browser E2E, Pages workflow
+- [ ] first deployment to GitHub Pages (needs the repository on GitHub)
+- [ ] browser build in Firefox/Safari (only Chromium verified) · axe audit of the browser build
+- [ ] keep `src/local` in sync when backend rules/summary change (parity tests cover workloads, runner and learning scripts; rule thresholds are duplicated by hand)
 - [ ] authentication + per-user isolation + quotas + TLS/CSP before any public hosting (docs/deployment.md)
 - [ ] real-model grounding evaluation (needs the owner's OK and a key; Ollama is free)

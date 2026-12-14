@@ -5,6 +5,9 @@ Memora AI is a memory-management learning and analysis platform built around a *
 
 ![Memory Playground: proportional heap bar, live statistics](docs/images/playground.png)
 
+## Try it in your browser (no install)
+The whole app also ships as a **static website**: the same C allocator source compiled to **WebAssembly** runs inside the page, and your simulations and benchmark runs are kept in your browser's storage. Nothing is sent to a server. Differences from the full version: no AI provider (only the offline deterministic narrative, because an API key can never be put in a public page), smaller limits (16 MiB heaps, 10,000 logged operations per simulation), and per-call latency is not measurable because browsers coarsen their clock (the UI says so instead of showing zeros). Every deterministic number (placement, fragmentation, failures, blocks searched) is identical to the native build: tests pin it against the Python backend. How it works: `docs/browser-build.md`.
+
 ## Features
 - **Engine (`engine/`)** — C17 allocator with a bounded arena, 48-byte in-arena headers, boundary tags (O(1) coalescing), four placement strategies, classified failures (`OOM_CAPACITY` vs `OOM_FRAGMENTED`), double-free / invalid-id detection, statistics, latency counters and a heap validator. Tested under ASan/UBSan. See `docs/algorithms.md`, `docs/metrics.md`.
 - **Backend (`backend/`)** — FastAPI + SQLAlchemy + Alembic (SQLite, or PostgreSQL). The engine runs in isolated worker processes with resource limits and timeouts. An append-only operation log is the source of truth, so any simulation can be replayed deterministically. See `docs/architecture.md`.
@@ -36,6 +39,15 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -r backend/requirem
 cd frontend && npm install && npm run dev                # open http://localhost:5173
 ```
 
+## Browser-only build
+```bash
+cd frontend && npm run build:browser     # static site in frontend/dist-browser (open via any static server)
+npm run dev:browser                      # same, with hot reload
+npx playwright test -c playwright.browser.config.ts   # 5 journeys against the static build, no backend
+npm run build:wasm                       # only after changing engine/src/memora.c (Docker or local emcc)
+```
+`.github/workflows/pages.yml` rebuilds, tests and publishes it to GitHub Pages on every push to `main`.
+
 ## Tests and checks
 ```bash
 ctest --test-dir build/engine --output-on-failure        # after: cmake -S engine -B build/engine -DMEMORA_SANITIZE=ON && cmake --build build/engine
@@ -61,7 +73,7 @@ How to read this honestly: (1) strategies that fail more allocations execute few
 
 ## Honest limits
 - Single-user, no authentication. The Anthropic and Ollama providers have only been tested with fake transports, never against a real service. Timing numbers depend on the machine. See `PROJECT_STATUS.md` and `TODO.md`.
-- The Docker images and Compose stack are defined and the compose file validates, but they were **not built** in the environment this was developed in (no Docker daemon); CI builds and smoke-tests them.
+- `docker compose up --build` was run on macOS (Apple Silicon, Docker 29): all three containers start and the UI and API work. The CI workflows have not run on GitHub yet.
 
 ## License
 MIT (see `LICENSE`).

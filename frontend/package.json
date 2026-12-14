@@ -11,7 +11,10 @@
     "lint": "eslint .",
     "test": "vitest run",
     "gen:types": "${PYTHON:-python3} ../scripts/export_openapi.py openapi.json && openapi-typescript openapi.json -o src/types/api.d.ts",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "build:browser": "VITE_MEMORA_MODE=browser tsc -b && VITE_MEMORA_MODE=browser vite build --base=./ --outDir dist-browser",
+    "dev:browser": "VITE_MEMORA_MODE=browser vite",
+    "build:wasm": "../scripts/build_wasm.sh"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",

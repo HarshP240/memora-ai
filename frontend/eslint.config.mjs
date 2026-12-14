@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  { ignores: ['dist/**', 'coverage/**', 'playwright-report/**', 'test-results/**', 'src/types/api.d.ts', 'openapi.json'] },
+  { ignores: ['dist/**', 'dist-browser/**', 'coverage/**', 'playwright-report/**', 'test-results/**', 'src/types/api.d.ts', 'openapi.json', 'src/engine/memora.mjs'] },
   {
     files: ['**/*.{ts,tsx,mjs}'],
     extends: [js.configs.recommended, tseslint.configs.recommended, reactHooks.configs.flat.recommended],

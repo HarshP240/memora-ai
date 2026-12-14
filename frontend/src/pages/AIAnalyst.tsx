@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Badge, Card, CardHeader, EmptyState, ErrorState, Label, Select } from '@/components/ui/primitives'
 import { useAIStatus, useAnalyze, useBenchDiagnostics, useBenchmarkList, useSimDiagnostics } from '@/hooks/queries'
 import { useShell } from '@/pages/context'
+import { BROWSER_MODE } from '@/services/api'
 
 export default function AIAnalyst() {
   const { active } = useShell()
@@ -53,7 +54,7 @@ export default function AIAnalyst() {
                 <p className="mt-1 flex items-center gap-2 text-sm">
                   {aiAvailable ? <>{status.data.provider === 'anthropic' ? 'Claude' : 'Ollama'} · {status.data.model} <Badge tone={status.data.available ? 'ok' : 'warn'}>{status.data.available ? 'ready' : 'not reachable'}</Badge></> : <>Offline mode <Badge tone="ok">no key needed</Badge></>}
                 </p>
-                {!aiAvailable && <p className="mt-1 text-xs text-muted">No AI provider is configured on the backend, so the narrative is generated deterministically from the findings. Everything on this page works offline.</p>}
+                {!aiAvailable && <p className="mt-1 text-xs text-muted">{BROWSER_MODE ? 'This in-browser version has no AI model (an API key can never be put safely in a public web page), so the narrative is generated deterministically from the findings.' : 'No AI provider is configured on the backend, so the narrative is generated deterministically from the findings. Everything on this page works offline.'}</p>}
                 {aiAvailable && status.data.provider === 'anthropic' && <p className="mt-1 text-xs text-muted">Requests use the backend's API key and may incur charges. The key is never sent to the browser.</p>}
                 <label className="mt-2 flex items-center gap-2 text-sm">
                   <input type="checkbox" checked={useAi && aiAvailable} disabled={!aiAvailable} onChange={(e) => setUseAi(e.target.checked)} />

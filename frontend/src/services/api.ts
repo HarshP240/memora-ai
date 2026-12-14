@@ -1,4 +1,11 @@
+import { localApi } from '@/local/localApi'
+import { ApiError } from '@/services/errors'
 import type { components } from '@/types/api'
+
+export { ApiError }
+
+/** `browser`: the static build (WebAssembly engine + localStorage, no server). Anything else: the FastAPI backend. */
+export const BROWSER_MODE = import.meta.env.VITE_MEMORA_MODE === 'browser'
 
 type S = components['schemas']
 export type Simulation = S['SimulationOut']
@@ -39,13 +46,6 @@ export const STRATEGIES: { value: Strategy; label: string; hint: string }[] = [
   { value: 'next_fit', label: 'Next Fit', hint: 'First Fit resuming from the last position' },
 ]
 
-/** Error with the backend's envelope fields; status 0 means the API could not be reached at all. */
-export class ApiError extends Error {
-  constructor(public status: number, public code: string, message: string, public details?: unknown) {
-    super(message)
-    this.name = 'ApiError'
-  }
-}
 
 const BASE = '/api/v1'
 
@@ -71,7 +71,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 const post = <T>(path: string, body?: unknown) =>
   request<T>(path, { method: 'POST', body: body === undefined ? undefined : JSON.stringify(body) })
 
-export const api = {
+const httpApi = {
   health: () => request<Health>('/health'),
   listSimulations: () => request<Simulation[]>('/simulations'),
   getSimulation: (id: string) => request<Simulation>(`/simulations/${id}`),
@@ -108,3 +108,6 @@ export const api = {
   settings: () => request<ServerSettings>('/settings'),
   benchmarkExportUrl: (id: string, format: 'csv' | 'json') => `${BASE}/benchmarks/${id}/export?format=${format}`,
 }
+
+/** The same surface either way, so pages and hooks never know which backend they talk to. */
+export const api: typeof httpApi = BROWSER_MODE ? localApi : httpApi

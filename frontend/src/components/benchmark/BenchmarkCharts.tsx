@@ -2,7 +2,7 @@ import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Responsive
 
 import { Card, CardHeader } from '@/components/ui/primitives'
 import { type BenchmarkRun, strategyLabel } from '@/services/api'
-import { formatNs, formatRate, STRATEGY_STYLE, trendRows } from '@/utils/benchmark'
+import { formatNs, formatRate, latencyUnresolved, STRATEGY_STYLE, timerResolutionNs, trendRows } from '@/utils/benchmark'
 
 const tip = { contentStyle: { background: 'var(--card)', border: '1px solid var(--border)', fontSize: 12 }, cursor: { fill: 'var(--border)', opacity: 0.3 } }
 const axis = { stroke: 'var(--muted)', fontSize: 11 }
@@ -79,6 +79,12 @@ export default function BenchmarkCharts({ run }: { run: BenchmarkRun }) {
 
       <Chart title="Allocation latency percentiles" label="Grouped bar chart of allocation latency p50, p95 and p99 per strategy, log scale"
         note="Log scale. Includes the timer's own overhead; excludes API and Python time.">
+        {latencyUnresolved(run) ? (
+          <p className="flex h-full items-center justify-center px-6 text-center text-sm text-muted">
+            Not measurable in this browser: every allocation took less than one tick of the browser&apos;s clock
+            (~{formatNs(timerResolutionNs(run) ?? 0)}), so each sample reads 0 ns. Throughput and the deterministic metrics are still valid.
+          </p>
+        ) : (
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows}>
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
@@ -90,6 +96,7 @@ export default function BenchmarkCharts({ run }: { run: BenchmarkRun }) {
             <Bar dataKey="p99" name="p99" fill="var(--danger)" isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
+        )}
       </Chart>
 
       <Chart title="Average blocks searched" label="Bar chart of average free blocks examined per search, per strategy"

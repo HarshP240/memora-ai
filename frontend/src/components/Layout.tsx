@@ -9,7 +9,7 @@ import { Badge, Select } from '@/components/ui/primitives'
 import { applyTheme, useTheme } from '@/hooks/useTheme'
 import { useHealth } from '@/hooks/queries'
 import { useActiveSim } from '@/hooks/useActiveSim'
-import { STRATEGIES } from '@/services/api'
+import { BROWSER_MODE, STRATEGIES } from '@/services/api'
 import { cn } from '@/utils/cn'
 
 const NAV = [
@@ -67,7 +67,7 @@ export function Layout() {
           <div className="ml-auto flex items-center gap-3">
             <span className="hidden items-center gap-1.5 text-xs text-muted md:flex" role="status" aria-live="polite">
               <Activity size={14} className={health.isError ? 'text-bad' : 'text-success'} aria-hidden />
-              {health.isError ? 'API offline' : health.data ? `Engine ${health.data.engine_version}` : 'Connecting…'}
+              {health.isError ? (BROWSER_MODE ? 'Engine failed to load' : 'API offline') : health.data ? `Engine ${health.data.engine_version}${BROWSER_MODE ? ' · in your browser' : ''}` : 'Connecting…'}
             </span>
             <Button variant="ghost" size="icon" onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}

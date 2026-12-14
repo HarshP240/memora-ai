@@ -29,10 +29,12 @@ engine/  (C)        allocator, strategies, stats, snapshot, validator, CLI demo,
 backend/ (Python)   api/ → services/ → workers/ (isolated process hosting libmemora via ctypes)
                     models/ (SQLAlchemy) · schemas/ (Pydantic) · core/ (config, logging, errors)
 frontend/ (TS)      pages/ · components/ · hooks/ · services/ (typed API client) · types/
+                    engine/ (C engine compiled to wasm + binding) · local/ (in-browser port of the backend, VITE_MEMORA_MODE=browser)
 evaluations/        scenarios (JSON), offline + paid-LLM evaluation scripts, results
 docs/               architecture, algorithms, benchmarking, ai-evaluation, deployment
 ```
 Request flow: `React → FastAPI route → service → SimulationWorker (own process, rlimits, timeout) → libmemora`.
+Browser-only build: `React → api (same surface) → src/local (TS services) → libmemora as WebAssembly`, persisted in localStorage, benchmarks in a Web Worker. Rule thresholds/summary logic are duplicated from the backend: change both (parity tests in `frontend/tests/local`).
 Persistence: an **append-only operation log** per simulation is the source of truth; the heap can always be rebuilt by replaying it (allocator is deterministic). Snapshots are an optimisation/validation aid.
 
 ## 4. Important architectural decisions (ADR summary)
@@ -89,6 +91,8 @@ uvicorn app.main:app_factory --factory --port 8000
 npm install && npm run lint && npm run typecheck && npm test && npm run build
 PYTHON=../.venv/bin/python npm run gen:types        # regenerate API types from the backend schema
 PW_CHROMIUM=/opt/pw-browsers/chromium npm run e2e   # real backend + Vite + Chromium
+npm run build:browser && npx playwright test -c playwright.browser.config.ts   # static wasm build, no backend
+npm run build:wasm                                   # after changing engine/src/memora.c (pinned Emscripten via Docker)
 ```
 Frontend notes: TypeScript is pinned to 5.9 (openapi-typescript needs the TS5 compiler API; TS 7 is not compatible yet). `components/ui/` is hand-written in the shadcn pattern (Radix + cva + tailwind-merge).
 

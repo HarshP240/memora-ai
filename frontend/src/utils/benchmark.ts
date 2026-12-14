@@ -1,4 +1,4 @@
-import type { BenchmarkResult } from '@/services/api'
+import type { BenchmarkResult, BenchmarkRun } from '@/services/api'
 
 /** Strategy colours are only a secondary channel: every chart also names strategies on an axis or legend,
  *  and trend lines use distinct dash patterns. */
@@ -67,4 +67,13 @@ export function trendRows(results: BenchmarkResult[], key: 'external_fragmentati
       byOp.set(p.op, row)
     }
   return [...byOp.values()].sort((a, b) => a.op - b.op)
+}
+
+/** Browser-only build: the measured tick of performance.now() (ns), stored with each run. Undefined for server runs. */
+export const timerResolutionNs = (run: BenchmarkRun): number | undefined => (run as BenchmarkRun & { timer_resolution_ns?: number }).timer_resolution_ns
+
+/** True when every allocation latency sample is below one clock tick, i.e. the clock could not measure them at all. */
+export const latencyUnresolved = (run: BenchmarkRun): boolean => {
+  const tick = timerResolutionNs(run)
+  return tick !== undefined && run.results.every((r) => (r.timing.alloc?.p99_ns ?? 0) < tick)
 }

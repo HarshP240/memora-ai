@@ -1,0 +1,49 @@
+# Publishes the browser-only build (C engine as WebAssembly + localStorage, no server) to GitHub Pages.
+# Nothing here needs secrets: the static site has no backend, no database and no AI key.
+# One-time setup in the repository: Settings → Pages → Source: "GitHub Actions".
+name: Deploy browser demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:   # never let two deployments race; let an in-progress one finish
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: WebAssembly engine is up to date with engine/src/memora.c (pinned Emscripten, reproducible)
+        working-directory: .
+        run: ./scripts/build_wasm.sh && git diff --exit-code frontend/src/engine/memora.mjs
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:browser
+      - name: Browser journeys against the static build (no backend)
+        run: npx playwright install --with-deps chromium && npx playwright test -c playwright.browser.config.ts
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: frontend/dist-browser }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
